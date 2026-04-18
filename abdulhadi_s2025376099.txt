@@ -1,0 +1,291 @@
+#include <iostream>
+using namespace std;
+
+/*
+Q1.A.1: Contiguous memory means data is stored in one single block.
+Arrays use it so they can find elements quickly.
+The advantage is that we can access any index instantly.
+
+Q1.A.2: A memory leak happens when we take memory from the system but don't give it back.
+Like when we use 'new' for a dynamic array and forget to use 'delete[]'.
+
+Q1.A.3: Static arrays have a fixed size when we write the code.
+Dynamic arrays can change size while the program is running.
+Fixed size matters because if we run out of space, we can't add more things.
+
+Q1.A.4: Array access is O(1) because the computer knows exactly where each element is.
+In a Linked List, we have to start from the head and follow pointers one by one.
+*/
+
+// Linear Search function
+int perform_linear_search(int data_array[], int len, int target) {
+    for (int idx = 0; idx < len; idx++) {
+        if (data_array[idx] == target) {
+            return idx;
+        }
+    }
+    return -1;
+}
+
+// Find Max and Min in one loop
+void get_limit_values(int input_arr[], int count) {
+    if (count <= 0) return;
+    int high_val = input_arr[0];
+    int low_val = input_arr[0];
+    for (int j = 1; j < count; j++) {
+        if (input_arr[j] > high_val) { 
+            high_val = input_arr[j];
+        }
+        if (input_arr[j] < low_val) {
+            low_val = input_arr[j];
+        }
+    }
+    cout << "Maximum Value: " << high_val << endl;
+    cout << "Minimum Value: " << low_val << endl;
+}
+
+/*
+Q2.A.1: Bubble Sort compares two side-by-side numbers and swaps them if needed.
+In each pass, the largest number "bubbles up" to the end.
+
+Q2.A.2:
+Best case: O(n) (if already sorted and we use a flag).
+Average and Worst case: O(n^2).
+If the array is sorted and we use an optimization flag, it stops after one pass.
+
+Q2.A.3: Selection Sort is usually better because it does fewer swaps.
+Bubble Sort might be chosen if the array is already mostly sorted.
+*/
+
+// Bubble Sort with optimization
+int optimized_bubble_sort(int target_list[], int total_elements) {
+    int swap_count = 0;
+    for (int outer = 0; outer < total_elements - 1; outer++) {
+        bool is_swapped = false;
+        for (int inner = 0; inner < total_elements - outer - 1; inner++) {
+            if (target_list[inner] > target_list[inner + 1]) { 
+                int placeholder = target_list[inner];
+                target_list[inner] = target_list[inner + 1];
+                target_list[inner + 1] = placeholder;
+                swap_count++;
+                is_swapped = true;
+            }
+        }
+        
+        cout << "Iteration " << outer + 1 << ": ";
+        for (int m = 0; m < total_elements; m++) cout << target_list[m] << " ";
+        cout << endl;
+
+        if (!is_swapped) break;
+    }
+    return swap_count;
+}
+
+/*
+Q3.A.1: The array must be sorted first for Binary Search to work.
+
+Q3.A.2: Key = 23 on {2, 5, 8, 12, 16, 23, 38, 45}
+1. low=0, high=7, mid=3. arr[3]=12. 12 < 23, low = 4.
+2. low=4, high=7, mid=5. arr[5]=23. Found at index 5.
+
+Q3.A.3: Binary Search is O(log n) and Linear Search is O(n).
+Binary Search cuts the work in half every time, so it's much faster.
+*/
+
+// Binary Search with iteration count
+int execute_binary_search(int sorted_arr[], int n_size, int sought_val, int &step_counter) {
+    int start_pt = 0;
+    int end_pt = n_size - 1;
+    step_counter = 0;
+
+    while (start_pt <= end_pt) {
+        step_counter++;
+        int middle = start_pt + (end_pt - start_pt) / 2;
+        if (sorted_arr[middle] == sought_val) {
+            return middle;
+        }
+        if (sorted_arr[middle] < sought_val) {
+            start_pt = middle + 1;
+        } else {
+            end_pt = middle - 1;
+        }
+    }
+    return -1;
+}
+
+/*
+Q4.A.1: Big O describes how the time grows as input size (n) gets bigger.
+We don't use seconds because different computers have different speeds.
+
+Q4.A.2:
+Big O: Worst case (longest time).
+Big Omega: Best case (shortest time).
+Big Theta: Average case (tight bound).
+
+Q4.A.3: O(1) < O(log n) < O(n) < O(n log n) < O(n^2)
+
+Q4.A.4: Space complexity is how much extra memory we need.
+If we make an array of size n, it is O(n).
+
+Q4.A.5: No, because for very large n, O(n log n) will always be faster than O(n^2)
+no matter how fast the computer is.
+*/
+
+// O(n^2) example
+void quadratic_process(int val_n) {
+    for (int a = 0; a < val_n; a++) {
+        for (int b = 0; b < val_n; b++) {
+            // Processing logic
+        }
+    }
+}
+
+// O(n) example
+void linear_process(int val_n) {
+    for (int c = 0; c < val_n; c++) {
+        // Processing logic
+    }
+}
+
+// O(n^2) element checker
+bool verify_subset(int first_set[], int second_set[], int list_size) {
+    for (int i = 0; i < list_size; i++) {
+        bool is_present = false;
+        for (int j = 0; j < list_size; j++) {
+            if (first_set[i] == second_set[j]) {
+                is_present = true;
+                break;
+            }
+        }
+        if (!is_present) return false;
+    }
+    return true;
+}
+
+/*
+Q5.A.1: A Linked List is a chain of nodes where each node points to the next one.
+Arrays are one big block, but Linked List nodes can be anywhere.
+
+Q5.A.2:
+- Insertion at head: O(1).
+- Insertion at tail: O(n).
+- Deletion by value: O(n).
+
+Q5.A.3: If we don't use delete, we get a "Memory Leak".
+To avoid it, always use delete when removing a node.
+*/
+
+struct ListElement {
+    int val_data;
+    ListElement* next_ptr;
+};
+
+class DataChain {
+public:
+    ListElement* root_node;
+    DataChain() {
+        root_node = nullptr;
+    }
+
+    void add_to_front(int value) {
+        ListElement* fresh_node = new ListElement();
+        fresh_node->val_data = value;
+        fresh_node->next_ptr = root_node;
+        root_node = fresh_node;
+    }
+
+    void add_to_end(int value) {
+        ListElement* fresh_node = new ListElement();
+        fresh_node->val_data = value;
+        fresh_node->next_ptr = nullptr;
+        if (root_node == nullptr) {
+            root_node = fresh_node;
+            return;
+        }
+        ListElement* current = root_node;
+        while (current->next_ptr != nullptr) {
+             current = current->next_ptr;
+        }
+        current->next_ptr = fresh_node;
+    }
+
+    void print_chain() {
+        ListElement* current = root_node;
+        while (current != nullptr) {
+            cout << current->val_data << " -> ";
+            current = current->next_ptr;
+        }
+        cout << "NULL" << endl;
+    }
+
+    void remove_element(int target_val) {
+        if (root_node == nullptr) return;
+        
+        if (root_node->val_data == target_val) {
+            ListElement* trash = root_node;
+            root_node = root_node->next_ptr;
+            delete trash;
+            return;
+        }
+        
+        ListElement* active = root_node;
+        ListElement* previous = nullptr;
+        while (active != nullptr && active->val_data != target_val) {
+            previous = active;
+            active = active->next_ptr;
+        }
+        
+        if (active == nullptr) return;
+        
+        previous->next_ptr = active->next_ptr;
+        delete active;
+    }
+};
+
+int main() {
+    // Note: Update your identification details here
+    cout << "Assignment Submission" << endl;
+    
+    // Q1 Test
+    cout << "\n--- Part 1: Array Operations ---\n" << endl;
+    int data_points[] = {4, 15, 7, 23, 1, 9, 42, 18, 6, 30};
+    int found_at = perform_linear_search(data_points, 10, 42);
+    cout << "Item 42 located at index: " << found_at << endl;
+    get_limit_values(data_points, 10);
+
+    // Q2 Test
+    cout << "\n--- Part 2: Sorting Logic ---\n" << endl;
+    int unsorted_list[] = {64, 34, 25, 12, 22, 11, 90};
+    int swaps_done = optimized_bubble_sort(unsorted_list, 7);
+    cout << "Operations completed: " << swaps_done << endl;
+
+    // Q3 Test
+    cout << "\n--- Part 3: Search Efficiency ---\n" << endl;
+    int ordered_list[] = {2, 5, 8, 12, 16, 23, 38, 45, 56, 72};
+    int steps;
+    int search_res = execute_binary_search(ordered_list, 10, 56, steps);
+    cout << "Item 56: Index " << search_res << ", Steps: " << steps << endl;
+    search_res = execute_binary_search(ordered_list, 10, 100, steps);
+    cout << "Item 100: Index " << search_res << ", Steps: " << steps << endl;
+
+    // Q5 Test
+    cout << "\n--- Part 5: Linked Structures ---\n" << endl;
+    DataChain my_list;
+    my_list.add_to_front(10);
+    my_list.add_to_front(20);
+    my_list.add_to_end(30);
+    my_list.add_to_end(40);
+    my_list.add_to_end(50);
+    cout << "Current List: ";
+    my_list.print_chain();
+    
+    my_list.remove_element(30);
+    cout << "After removing 30: ";
+    my_list.print_chain();
+    
+    my_list.remove_element(100); 
+    cout << "After attempting to remove 100: ";
+    my_list.print_chain();
+
+    return 0;
+}
